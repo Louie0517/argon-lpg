@@ -12,7 +12,14 @@ const purchaseButtonClass = `btn w-100 ${styles.purchase}`;
 
 export default async function ProductCards() {
   await connection();
-  const catalog = await getCatalogProducts().catch(() => null);
+  const catalog = await getCatalogProducts().catch((error: unknown) => {
+    const code =
+      error instanceof Error && "code" in error && typeof error.code === "string"
+        ? error.code
+        : "UNKNOWN";
+    console.error("Product catalog query failed", code);
+    return null;
+  });
   const products = catalog?.length ? catalog : previewProducts;
 
   return (
