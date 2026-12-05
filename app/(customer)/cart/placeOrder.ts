@@ -71,7 +71,7 @@ export async function placeOrder(form: FormData): Promise<CheckoutResult> {
       }
 
       const [[branch]] = await conn.execute<RowDataPacket[]>(
-        "SELECT id FROM branch WHERE id = ? AND is_active = 1 FOR SHARE", [branchId],
+        "SELECT id FROM branch WHERE id = ? AND is_active = 1 FOR UPDATE", [branchId],
       );
       if (!branch) throw new CheckoutError("This branch is unavailable. Choose another branch.");
 
@@ -115,6 +115,11 @@ export async function placeOrder(form: FormData): Promise<CheckoutResult> {
     });
   } catch (error) {
     if (error instanceof CheckoutError) return { ok: false, message: error.message };
+    const code =
+      error instanceof Error && "code" in error && typeof error.code === "string"
+        ? error.code
+        : "UNKNOWN";
+    console.error("Checkout transaction failed", code);
     return { ok: false, message: "The order could not be placed. Try again." };
   }
 
