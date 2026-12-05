@@ -1,0 +1,76 @@
+.formPanel {
+  padding: clamp(1rem, 4vw, 3rem);
+  padding-top: calc(var(--customer-navbar-clearance) + 1.5rem);
+  background: linear-gradient(
+    145deg,
+    #ffffff 20%,
+    #f3f8ff 65%,
+    #e6efff 100%
+  );
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.formPanel::before,
+.formPanel::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: -1;
+  pointer-events: none;
+  clip-path: polygon(
+    0 0, 100% 0,
+    100% 42%, 95% 45%, 90% 49%, 85% 54%, 80% 60%, 75% 65%,
+    70% 69%, 65% 71%, 60% 70%, 55% 67%, 50% 63%, 45% 58%,
+    40% 53%, 35% 49%, 30% 47%, 25% 48%, 20% 51%, 15% 57%,
+    10% 64%, 5% 72%, 0 80%
+  );
+}
+
+.formPanel::before {
+  height: clamp(4.75rem, 10vw, 8rem);
+  background: linear-gradient(100deg, #cce3ff, #e4f2ff 52%, #a9d3ff);
+}
+
+.formPanel::after {
+  height: clamp(3.25rem, 7vw, 5.75rem);
+  background: linear-gradient(105deg, #a9d3ff, #d1eaff 55%, #82b9f6);
+  transform: scaleX(-1);
+}
+
+.card {
+  width: 100%;
+  max-width: 30rem;
+  box-shadow: 0 8px 24px rgb(14 40 84 / 7%);
+}
+
+.title {
+  margin: 0 0 0.625rem;
+  width: fit-content;
+  font-size: clamp(3rem, 3.5vw, 4rem);
+  font-weight: 800;
+  line-height: 1.4;
+  color: #0050c0;
+}
+
+@supports (background-clip: text) {
+  .title {
+    background-image: linear-gradient(90deg, #0050c0, #170b93);
+    background-clip: text;
+    color: transparent;
+  }
+}
+
+@media (max-width: 768px) {
+  .title{
+      font-size: clamp(3.5rem, 3.5vw, 4rem);
+
+    }
+}
+
+@media (min-width: 992px) {
+  .layout {
+    min-height: 75svh;
+  }
+}

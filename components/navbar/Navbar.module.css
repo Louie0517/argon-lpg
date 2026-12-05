@@ -1,0 +1,8 @@
+@media (min-width: 992px) {
+  .accountMenu {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    min-width: 9rem;
+  }
+}

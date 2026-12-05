@@ -1,0 +1,11 @@
+.skeleton { color: #adc5e0; }
+.skeleton :global(.placeholder) { cursor: default; }
+.art, .banner { background: linear-gradient(115deg, #eef6ff, #c9def6); }
+.clearance { padding-top: var(--customer-navbar-clearance, 5rem); }
+.banner { min-height: clamp(20rem, 50vw, 40rem); display: grid; align-items: center; }
+.banner > div > div:first-of-type { max-width: 32rem; }
+.account { padding-top: max(5rem, var(--customer-navbar-clearance)) !important; }
+.tableRow { display: grid; grid-template-columns: minmax(9rem, 2fr) repeat(5, minmax(3rem, 1fr)); gap: 1rem; align-items: center; padding-block: .75rem; border-top: 1px solid #dee2e6; }
+@media (prefers-reduced-motion: reduce) {
+  .skeleton :global(.placeholder) { animation: none; }
+}

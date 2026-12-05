@@ -1,0 +1,75 @@
+.heroContent {
+  display: grid;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.heroImage {
+  justify-self: center;
+  width: 100%;
+  max-width: 250px;
+  height: auto;
+}
+
+@media (min-width: 768px) {
+  .heroContent {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.65fr);
+    gap: 2rem;
+  }
+
+  .heroImage {
+    max-width: 360px;
+  }
+}
+
+.card {
+  overflow: hidden;
+  border: 1px solid #e0e7f0;
+  border-radius: 0.85rem;
+  background-color: #fff;
+  color: #13243a;
+  box-shadow: 0 3px 12px rgb(19 36 58 / 6%);
+}
+
+.photo {
+  background: radial-gradient(ellipse at 42% 36%, #f1f7ff, #e4edf8);
+}
+
+.weight {
+  background-color: #0050c0;
+  color: #fff;
+  font-size: 0.75rem;
+  padding: 0.4rem 0.7rem;
+}
+
+.description {
+  color: #4a586b;
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+.price {
+  color: #13243a;
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.purchase {
+  --bs-btn-disabled-bg: #0050c0;
+  --bs-btn-disabled-color: #fff;
+  background-color: #0050c0;
+  border-color: transparent;
+  color: white;
+  min-height: 44px;
+  border-radius: 0.6rem;
+  font-weight: 600;
+}
+
+.purchase:hover {
+  background-color:#0a59c7;
+  color: white;
+}
+
+.purchase::after {
+  background-color: #0b4fad;
+}

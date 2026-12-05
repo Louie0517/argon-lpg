@@ -1,0 +1,39 @@
+.panel { padding: clamp(1rem, 3vw, 1.5rem); overflow-wrap: anywhere; }
+.panel h2 { font-size: 1.15rem; margin: 0 0 1rem; font-weight: 700; }
+.panel label { display: block; font-size: .875rem; font-weight: 600; }
+.panel :is(input, select) { margin-top: .25rem; }
+.panel fieldset { min-width: 0; }
+.panel .table { margin: 0; }
+.meta { color: var(--admin-muted); font-size: .875rem; }
+.empty { margin: 0; border-radius: .65rem; padding: 1rem; background: var(--admin-tint); color: var(--admin-muted); }
+.inventoryActions { display: flex; flex-wrap: wrap; gap: .65rem; }
+.inventoryDialog { width: min(34rem, calc(100% - 2rem)); max-height: calc(100dvh - 2rem); overflow: auto; color: #13294a; }
+.inventoryDialog::backdrop { background: rgb(13 35 68 / .48); }
+.dialogTitle { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.2rem; }
+.dialogTitle h2 { margin: 0; }
+
+.branchTable { width: 100%; }
+.branchTable > tbody > tr > td { padding: 0; border-top: 1px solid var(--admin-line); }
+.branchSummary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: .95rem clamp(.5rem, 2vw, 1.1rem);
+  cursor: pointer;
+  list-style: none;
+}
+.branchSummary::-webkit-details-marker { display: none; }
+.branchSummary:hover, .branchEntry[open] > .branchSummary { background: var(--admin-row-hover); }
+.branchSummary:focus-visible { outline: 2px solid #0050c0; outline-offset: -2px; }
+.branchInfo { display: grid; min-width: 0; gap: .18rem; }
+.branchInfo > strong { color: #174576; font-weight: 700; }
+.branchInfo > span { color: #506581; font-size: .875rem; }
+.branchContact { display: flex; flex-wrap: wrap; column-gap: 1rem; row-gap: .25rem; }
+.branchContact i { color: #0050c0; margin-inline-end: .25rem; }
+.branchArrow { display: grid; place-items: center; flex: 0 0 2.75rem; height: 2.75rem; border-radius: .65rem; color: #0050c0; background: #e6f0ff; }
+.branchEntry[open] .branchArrow::before { transform: rotate(180deg); }
+.branchDetails { padding: .75rem clamp(.5rem, 2vw, 1.1rem) 1rem; }
+.branchDetails th:first-child { width: 55%; }
+.branchDetails thead { background: var(--admin-table-head); }
+.branchDetails thead th { --bs-table-bg: transparent; color: var(--admin-ink); }

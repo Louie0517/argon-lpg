@@ -1,0 +1,259 @@
+.page {
+  --cart-blue: #0050c0;
+  --cart-ink: #13243a;
+  --cart-line: #dce5f1;
+  --cart-tint: #eaf3ff;
+  min-height: 100svh;
+  padding-block: calc(var(--customer-navbar-clearance, 5rem) + 1.75rem) 3rem;
+  background: linear-gradient(#f4f8ff, #f9fbfe 22rem);
+  color: var(--cart-ink);
+}
+
+.header {
+  display: grid;
+  gap: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.steps li {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 0.3rem;
+  color: #4b5b70;
+  font-size: 0.8125rem;
+}
+
+.steps li:not(:last-child)::after {
+  position: absolute;
+  top: 0.9rem;
+  left: 50%;
+  width: 100%;
+  border-top: 1px solid #ccd7e5;
+  content: "";
+}
+
+.steps span {
+  z-index: 1;
+  display: grid;
+  width: 1.85rem;
+  height: 1.85rem;
+  place-items: center;
+  border: 1px solid #bcc9db;
+  border-radius: 50%;
+  background: #fff;
+  font-weight: 700;
+}
+
+.steps [aria-current="step"] {
+  color: var(--cart-blue);
+  font-weight: 700;
+}
+
+.steps [aria-current="step"] span {
+  border-color: var(--cart-blue);
+  background: var(--cart-blue);
+  color: #fff;
+}
+
+.panel {
+  padding: clamp(1rem, 3vw, 1.5rem);
+  border: 1px solid var(--cart-line);
+  border-radius: 0.85rem;
+  background: #fff;
+  box-shadow: 0 4px 16px rgb(19 36 58 / 4%);
+}
+
+.panelHeading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid var(--cart-line);
+}
+
+.panelHeading h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.panelHeading i {
+  color: var(--cart-blue);
+}
+
+.count,
+.weight {
+  display: inline-block;
+  border-radius: 0.35rem;
+  padding: 0.15rem 0.5rem;
+  background: var(--cart-tint);
+  color: #084890;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.item {
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr);
+  gap: 0.75rem;
+  align-items: start;
+  padding-block: 1rem;
+  border-bottom: 1px solid var(--cart-line);
+}
+
+.thumbnail {
+  display: grid;
+  place-items: center;
+  border-radius: 0.5rem;
+  background: var(--cart-tint);
+}
+
+.thumbnail img {
+  width: 100%;
+  object-fit: contain;
+  padding: 0.35rem;
+}
+
+.itemDetails {
+  align-self: center;
+  overflow-wrap: anywhere;
+}
+
+.itemControls {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  justify-self: start;
+}
+
+.quantity {
+  display: inline-grid;
+  grid-template-columns: 2.75rem 2.25rem 2.75rem;
+  align-items: center;
+  border: 1px solid #bdcde0;
+  border-radius: 0.45rem;
+  text-align: center;
+}
+
+.quantity button {
+  min-height: 44px;
+  border: 0;
+  border-radius: 0.4rem;
+  background: #fff;
+  color: var(--cart-blue);
+  font-weight: 700;
+}
+
+.quantity button:hover:enabled {
+  background: var(--cart-tint);
+}
+
+.quantity button:disabled {
+  color: #667385;
+}
+
+.itemControls > button {
+  display: block;
+  min-height: 36px;
+}
+
+.lineTotal {
+  grid-column: 2;
+  grid-row: 2;
+  align-self: start;
+  justify-self: end;
+  margin-top: 0.7rem;
+  overflow-wrap: anywhere;
+}
+
+.empty {
+  padding: 2.5rem 0.5rem;
+  text-align: center;
+}
+
+.emptyImage {
+  width: 100%;
+  max-width: 380px;
+  height: auto;
+}
+
+.notice {
+  margin-top: 1rem;
+  padding: 0.75rem;
+  border-radius: 0.5rem;
+  background: var(--cart-tint);
+}
+
+.summary {
+  display: grid;
+  gap: 0.75rem;
+  margin: 1rem 0;
+}
+
+.summary > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.summary dt {
+  font-weight: 500;
+}
+
+.summary dd {
+  margin: 0;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.total {
+  padding: 0.75rem;
+  border-radius: 0.45rem;
+  background: var(--cart-tint);
+  font-size: 1.05rem;
+}
+
+.total dt,
+.total dd {
+  font-weight: 700;
+}
+
+.checkout {
+  min-height: 44px;
+}
+
+@media (min-width: 768px) {
+  .header {
+    grid-template-columns: minmax(0, 1fr) minmax(16rem, 35%);
+    align-items: center;
+  }
+
+  .item {
+    grid-template-columns: 5.5rem minmax(0, 1fr) auto minmax(4rem, auto);
+    align-items: center;
+  }
+
+  .itemControls,
+  .lineTotal {
+    grid-column: auto;
+    grid-row: auto;
+  }
+
+  .lineTotal {
+    align-self: center;
+    margin-top: 0;
+  }
+}

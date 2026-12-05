@@ -1,0 +1,212 @@
+
+.actionButton {
+    width: 100%;
+    min-height: 36px;
+    padding: 0.4rem 0.65rem;
+    border: 0;
+    border-radius: 0.45rem;
+    background: transparent;
+    color: #24405f;
+    text-decoration: none;
+}
+
+.actionButton:is(:hover, :active):enabled {
+    background: #e8f2ff;
+    color: #0046a8;
+    text-decoration: none;
+}
+
+.actionButton:focus-visible,
+.editProduct:focus-visible {
+    outline: 0;
+    box-shadow: 0 0 0 3px rgba(0, 80, 192, 0.28);
+}
+
+.productTable tbody > tr:hover {
+    background: var(--admin-row-hover);
+}
+
+.productTable tbody > tr > * {
+    --bs-table-bg: transparent;
+    --bs-table-bg-state: transparent;
+    --bs-table-bg-type: transparent;
+    background: transparent;
+    box-shadow: none;
+}
+
+.productList {
+    container-type: inline-size;
+}
+
+.productTable th[scope="row"] {
+    overflow-wrap: anywhere;
+}
+
+.productHeader {
+    background: var(--admin-table-head);
+    --bs-table-bg: transparent;
+    --bs-table-color: var(--admin-ink);
+    --bs-table-border-color: var(--admin-line);
+}
+
+.compactSort,
+.disclosure,
+.editProduct {
+    display: none;
+}
+
+.saleType {
+    color: #667085;
+}
+
+
+@container (max-width: 46rem) {
+    .toolbar {
+        display: grid;
+        grid-template-columns: minmax(0, 1.4fr) repeat(2, minmax(0, 1fr));
+        gap: 0.375rem;
+        margin: 0;
+    }
+
+    .toolbar > div {
+        width: auto;
+        min-width: 0;
+        margin: 0;
+        padding: 0;
+    }
+
+    .toolbar :is(input, select) {
+        font-size: 0.875rem;
+        padding-left: 0.5rem;
+    }
+
+    .compactSort,
+    .productTable,
+    .productTable tbody {
+        display: block;
+    }
+
+    .productTable thead {
+        display: none;
+    }
+
+    .productTable tbody tr {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 0.25rem 0.75rem;
+        align-items: start;
+        padding: 0.75rem 1rem;
+        border-top: 1px solid var(--bs-border-color);
+    }
+
+    .productTable tbody tr > * {
+        padding: 0;
+        border: 0;
+        text-align: start;
+        background: transparent;
+    }
+
+    .productTable th[scope="row"] {
+        grid-area: 1 / 1;
+    }
+
+    .productTable th[scope="row"] > div {
+        justify-content: flex-start !important;
+    }
+
+    .productTable img {
+        width: 32px;
+        height: 32px;
+    }
+
+    .productTable [data-label="Price"] {
+        grid-area: 1 / 2;
+        text-align: right;
+        font-weight: 650;
+    }
+
+    .disclosure {
+        display: grid;
+        place-items: center;
+        margin-left: auto;
+        width: 44px;
+        height: 44px;
+        background: transparent;
+        border: 0;
+        color: #0050c0;
+    }
+
+    .productTable :is(
+        [data-label="Net weight"],
+        [data-label="Sale type"],
+        [data-label="Status"]
+    ) {
+        grid-column: 1 / -1;
+    }
+
+    .productTable :is(
+        [data-label="Net weight"],
+        [data-label="Sale type"],
+        [data-label="Status"]
+    )::before {
+        content: attr(data-label);
+        display: inline-block;
+        min-width: 6rem;
+        color: #405673;
+        font-size: 0.85rem;
+    }
+
+    .productTable .rowActions {
+        grid-column: 1 / -1;
+        text-align: start !important;
+    }
+
+    .rowActions > button[popovertarget] {
+        display: none !important;
+    }
+
+    .editProduct {
+        display: inline-flex;
+        gap: 0.45rem;
+        align-items: center;
+        justify-content: center;
+        min-height: 44px;
+        width: 100%;
+        margin-top: 0.4rem;
+        border: 1px solid #a6c6ee;
+        border-radius: 0.5rem;
+        background: #eef6ff;
+        color: #0046a8;
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+    .editProduct:is(:hover, :active):enabled {
+        background: #dcecff;
+        color: #003c90;
+    }
+
+    .productTable tr[data-expanded="false"]
+        :is(
+            [data-label="Status"],
+            [data-label="Net weight"],
+            [data-label="Sale type"],
+            .rowActions
+        ) {
+        display: none;
+    }
+
+    .productTable td[colspan] {
+        grid-column: 1 / -1;
+    }
+}
+
+@container (max-width: 22rem) {
+    .toolbar {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .toolbar > :first-child {
+        grid-column: 1 / -1;
+    }
+}

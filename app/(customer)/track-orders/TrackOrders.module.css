@@ -1,0 +1,38 @@
+.page {
+  padding-block-start: calc(var(--customer-navbar-clearance, 5rem) + 1rem);
+  padding-block-end: 2rem;
+}
+
+.signIn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: max(0px, calc(100svh - var(--customer-navbar-clearance, 5rem) - 3rem));
+  gap: .65rem;
+  text-align: center;
+}
+
+.illustration {
+  width: min(100%, clamp(15rem, 31vw, 30rem));
+  height: auto;
+}
+
+.signIn h1 {
+  margin: 0;
+  color: #12325e;
+  font-size: clamp(1.9rem, 5vw, 2.65rem);
+  font-weight: 750;
+  letter-spacing: -.03em;
+}
+
+.signIn p {
+  max-width: 35ch;
+  margin: 0;
+  color: #426187;
+}
+
+.signIn a {
+  min-width: 8rem;
+  margin-top: .45rem;
+}

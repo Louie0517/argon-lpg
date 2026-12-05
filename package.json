@@ -9,11 +9,21 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "@turf/bbox": "^7.4.0",
+    "@turf/boolean-point-in-polygon": "^7.4.0",
+    "bootstrap": "^5.3.8",
+    "bootstrap-icons": "^1.13.2",
+    "leaflet": "1.9",
+    "mysql2": "^3.24.6",
     "next": "16.4.6",
+    "next-auth": "^5.0.0-beta.32",
     "react": "19.3.0",
-    "react-dom": "19.3.0"
+    "react-dom": "19.3.0",
+    "server-only": "^0.0.1"
   },
   "devDependencies": {
+    "@types/geojson": "^7946.0.16",
+    "@types/leaflet": "1.9",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
