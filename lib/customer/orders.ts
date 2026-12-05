@@ -21,10 +21,27 @@ export async function getCustomerAccount() {
 }
 
 export async function getCheckoutBranches() {
-  const [rows] = await db.query<(RowDataPacket & { id: number; name: string; city: string })[]>(
-    "SELECT id, name, city FROM branch WHERE is_active = 1 ORDER BY name, id",
-  );
-  return rows.map(({ id, name, city }) => ({ id, name, city }));
+  const [rows] = await db.query<(RowDataPacket & {
+    id: number; name: string; city: string; productId: number; available: number;
+  })[]>(`
+    SELECT b.id, b.name, b.city, i.product_id AS productId,
+           i.on_hand_qty - i.reserved_qty AS available
+    FROM branch b
+    JOIN inventory i ON i.branch_id = b.id
+    JOIN products p ON p.id = i.product_id
+    WHERE b.is_active = 1 AND p.is_active = 1 AND p.price > 0
+      AND i.on_hand_qty > i.reserved_qty
+    ORDER BY b.name, b.id
+  `);
+
+  const branches = new Map<number, {
+    id: number; name: string; city: string; stock: Record<number, number>;
+  }>();
+  for (const { id, name, city, productId, available } of rows) {
+    if (!branches.has(id)) branches.set(id, { id, name, city, stock: {} });
+    branches.get(id)!.stock[productId] = available;
+  }
+  return [...branches.values()];
 }
 
 interface CustomerOrder extends RowDataPacket {
