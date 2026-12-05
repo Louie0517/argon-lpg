@@ -7,4 +7,6 @@ export const db = mysql.createPool({
     password: process.env.DB_PASSWORD,
     database: process.env.DB_NAME,
     connectionLimit: 5,
+    port: Number(process.env.DB_PORT || "3306"),
+    ssl: process.env.DB_SSL === "true" ? { minVersion: "TLSv1.2" } : undefined,
 });

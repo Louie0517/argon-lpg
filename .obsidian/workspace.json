@@ -1,0 +1,216 @@
+{
+  "main": {
+    "id": "95355d62e985b9e7",
+    "type": "split",
+    "children": [
+      {
+        "id": "f3969208a0b50d4b",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "bfc39007f7b395f2",
+            "type": "leaf",
+            "state": {
+              "type": "rho-network",
+              "state": {},
+              "icon": "globe",
+              "title": "Rho Network"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "5a2d8ff3b1f7aca4",
+    "type": "split",
+    "children": [
+      {
+        "id": "bfac5857914b7178",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "d469b172e63164c7",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-folder-closed",
+              "title": "Files"
+            }
+          },
+          {
+            "id": "43deb7bf2df532ff",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "Search"
+            }
+          },
+          {
+            "id": "3ffebb762a18aa28",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-bookmark",
+              "title": "Bookmarks"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 200,
+    "collapsed": true
+  },
+  "right": {
+    "id": "d4057439a86b6607",
+    "type": "split",
+    "children": [
+      {
+        "id": "edc194060a0d2a39",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "7e5c2b7b0d046677",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "Backlinks"
+            }
+          },
+          {
+            "id": "cbba1e4050fe77c7",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "Outgoing links"
+            }
+          },
+          {
+            "id": "ebd2663d00474cc2",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "Tags"
+            }
+          },
+          {
+            "id": "cf36ccc06bf82f16",
+            "type": "leaf",
+            "state": {
+              "type": "all-properties",
+              "state": {
+                "sortOrder": "frequency",
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-archive",
+              "title": "All properties"
+            }
+          },
+          {
+            "id": "fad48ef690689327",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "Outline"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300,
+    "collapsed": true
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:Open quick switcher": false,
+      "rho-network:Open Rho Network": false,
+      "canvas:Create new canvas": false,
+      "daily-notes:Open today's daily note": false,
+      "templates:Insert template": false,
+      "command-palette:Open command palette": false,
+      "bases:Create new base": false
+    }
+  },
+  "active": "bfc39007f7b395f2",
+  "lastOpenFiles": [
+    "app/admin/page.tsx",
+    "tsconfig.tsbuildinfo",
+    "app/admin/products",
+    "app/admin/inventory",
+    "app/admin/inquiries",
+    "app/admin/dashboard/page.tsx",
+    "app/admin/dashboard",
+    "components/admin-nav/AdminNavBar.tsx",
+    "components/admin-nav",
+    "app/admin/AdminNavBar.tsx",
+    "app/(customer)/layout.tsx",
+    "Codex Conversation.md",
+    "public/registration.png",
+    "public/regsitration.png",
+    "node_modules/next-auth/README.md",
+    "node_modules/oauth4webapi/README.md",
+    "node_modules/oauth4webapi/LICENSE.md",
+    "node_modules/next/dist/docs/01-app/04-glossary.md",
+    "public/email.png",
+    "public/cs.png",
+    "public/argon-store.png",
+    "public/partnership.png",
+    "public/supply.png",
+    "public/inquiry.png",
+    "public/delivery.png",
+    "public/partner-with-us-hero.webp",
+    "node_modules/is-extglob/README.md",
+    "node_modules/bootstrap-icons/README.md"
+  ]
+}
